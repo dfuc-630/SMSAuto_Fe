@@ -1,0 +1,14 @@
+
+version: '3'
+  
+services:
+  webapp:
+    # container_name: next-app
+    image: registry.hub.avtvn.com/smsauto/django-fe:20250919
+    # build: .
+    volumes:
+      - ./webapp:/app
+    restart: always
+    command: sh -c "npm install --force && yarn dev --host 0.0.0.0"
+    ports:
+       - ${WEBAPI_HOST_PORT}:5173

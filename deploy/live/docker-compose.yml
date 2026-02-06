@@ -1,0 +1,14 @@
+
+version: '3'
+
+services:
+  webapp:
+    # container_name: next-app
+    # image: node:latest
+    build: .
+    volumes:
+      - ./webapp:/webapp
+    restart: always
+    command: yarn dev --host 0.0.0.0
+    ports:
+       - ${WEBAPI_HOST_PORT}:5173
